@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.notholylabs/notholy-mcp-security-tools",
+  "description": "Offensive-security MCP tools: knowledge base, CVE/advisory, passive recon, web and file analysis.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/notholylabs/notholy-mcp-security-tools",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.notholy.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer authentication with your NotHoly API key",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "Bearer nh_live_..."
+        }
+      ]
+    }
+  ]
+}
