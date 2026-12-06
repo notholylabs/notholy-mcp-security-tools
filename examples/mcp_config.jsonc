@@ -1,0 +1,16 @@
+// MCP client config skeleton for the NotHoly server.
+// The exact transport, command/url and auth are documented at
+// https://docs.notholy.com — this shows the shape only.
+// Easiest path: run `notholy mcp add`, which writes this for your client.
+{
+  "mcpServers": {
+    "notholy": {
+      // Fill command/args or url per the docs for your client.
+      // The key is your nh_... key from https://notholy.com -> Keys.
+      // Never commit a real key.
+      "env": {
+        "NOTHOLY_API_KEY": "nh_..."
+      }
+    }
+  }
+}
