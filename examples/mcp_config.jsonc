@@ -1,16 +1,26 @@
-// MCP client config skeleton for the NotHoly server.
-// The exact transport, command/url and auth are documented at
-// https://docs.notholy.com — this shows the shape only.
-// Easiest path: run `notholy mcp add`, which writes this for your client.
+// MCP client config for the NotHoly server.
+// Get a key at https://notholy.com -> API keys (starts with nh_live_).
+// Never commit a real key.
+
+// --- Remote, Streamable HTTP (recommended): .mcp.json / ~/.claude.json / .cursor/mcp.json
 {
   "mcpServers": {
     "notholy": {
-      // Fill command/args or url per the docs for your client.
-      // The key is your nh_... key from https://notholy.com -> Keys.
-      // Never commit a real key.
-      "env": {
-        "NOTHOLY_API_KEY": "nh_..."
-      }
+      "type": "http",
+      "url": "https://api.notholy.com/mcp",
+      "headers": { "Authorization": "Bearer ${NOTHOLY_API_KEY}" }
     }
   }
 }
+
+// --- Local, stdio (bridges to the same endpoint; needs the `notholy` CLI signed in):
+// {
+//   "mcpServers": {
+//     "notholy": { "command": "notholy", "args": ["mcp"] }
+//   }
+// }
+
+// Claude Code one-liners:
+//   claude mcp add --transport http notholy https://api.notholy.com/mcp \
+//     --header "Authorization: Bearer $NOTHOLY_API_KEY"
+//   claude mcp add notholy -- notholy mcp
